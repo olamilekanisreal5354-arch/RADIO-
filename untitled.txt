@@ -1,0 +1,47 @@
+{
+	            PlayAudioStreamForPlayer(extraid, url);
+	            PlayerInfo[extraid][pStreamType] = type;
+	        }
+		}
+		case MUSIC_BOOMBOX:
+		{
+		    foreach(new i : Player)
+		    {
+		        if(PlayerInfo[i][pBoomboxListen] == extraid)
+		        {
+				    if(isnull(url) && PlayerInfo[i][pStreamType] == type)
+				    {
+				        StopAudioStreamForPlayer(i);
+			            PlayerInfo[i][pStreamType] = MUSIC_NONE;
+			        }
+			        else if(PlayerInfo[i][pStreamType] == MUSIC_NONE || PlayerInfo[i][pStreamType] == MUSIC_BOOMBOX)
+			        {
+			            PlayAudioStreamForPlayer(i, url);
+			            PlayerInfo[i][pStreamType] = type;
+			        }
+				}
+			}
+
+			strcpy(PlayerInfo[extraid][pBoomboxURL], url, 128);
+		}
+		case MUSIC_VEHICLE:
+		{
+		    foreach(new i : Player)
+		    {
+		        if(IsPlayerInVehicle(i, extraid))
+		        {
+				    if(isnull(url) && PlayerInfo[i][pStreamType] == type)
+				    {
+		        		StopAudioStreamForPlayer(i);
+	            		PlayerInfo[i][pStreamType] = MUSIC_NONE;
+			        }
+	    		    else if(PlayerInfo[i][pStreamType] == MUSIC_NONE || PlayerInfo[i][pStreamType] == MUSIC_VEHICLE)
+			        {
+	    		        PlayAudioStreamForPlayer(i, url);
+	           		 	PlayerInfo[i][pStreamType] = type;
+					}
+				}
+			}
+
+			strcpy(vehicleStream[extraid], url, 128);
+		}
